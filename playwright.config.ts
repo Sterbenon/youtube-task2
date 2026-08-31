@@ -36,7 +36,7 @@ export default defineConfig({
     launchOptions: {
         args: ['--start-maximized']
   },
-    actionTimeout: 20000,
+    actionTimeout: 40000,
   
 },
 

@@ -1,53 +1,63 @@
 import { test, expect } from "@playwright/test"
-import { YoutubeHome } from "../page-objects/YouTubeHomePage"
-import { YoutubeResult } from "../page-objects/SearchResultsPage"
-import { VideoPage } from "../page-objects/VideoPage"
-import { AvtorPage } from "../page-objects/AvtorPage"
+import { YoutubeHomePage } from "../page-objects/YouTubeHomePage"
+import { YoutubeHeader } from "../page-objects/YoutubeHeader"
+import { VideoResultList } from "../page-objects/VideoResualtList"
+import { RecommendationList } from "../page-objects/RecommendationList"
+import { AvtorDiv } from "../page-objects/AvtorDiv"
+import { SubscribeButton } from "../page-objects/subscribeButton"
 
-
-test.describe('Task 2: Youtube checking', () =>{
-    let youtubeHome: YoutubeHome
-    let youtubeResult: YoutubeResult
-    let videoPage: VideoPage
-    let avtorPage: AvtorPage
+test.describe('Task 2: Youtube checking', () => {
+    let youtubeHomePage: YoutubeHomePage;
+    let youtubeHeader: YoutubeHeader;
+    let videoResultList: VideoResultList;
+    let recommendationList: RecommendationList;
+    let avtorDiv: AvtorDiv;
+    let subscribeButton: SubscribeButton;    
     
-    test.beforeEach('', async ({ page }) => {
-        youtubeHome = new YoutubeHome(page)
-
-
-        //Visit YOUTUBE (https://www.youtube.com/)
-        await youtubeHome.visit()
+    test.beforeEach('visiting Youtube', async ({ page }) => {
+        youtubeHomePage = new YoutubeHomePage(page)
+        await youtubeHomePage.visit()
 
     })
 
+    test('Checking Youtube Title for being "Youtube"', async ({ page }) => {
+         await youtubeHomePage.checkTitle()
+
+    })
 
     test('багато тексту', async ({ page }) => {
-        youtubeResult = new YoutubeResult(page)
-        videoPage = new VideoPage(page)
-        avtorPage = new AvtorPage(page)
+        youtubeHeader = new YoutubeHeader( page )
+        videoResultList = new VideoResultList( page )
+        recommendationList = new RecommendationList( page )
+        avtorDiv = new AvtorDiv( page )
+        subscribeButton = new SubscribeButton( page )
 
-        await youtubeHome.checkTitle();
-        //введення в рядок пошуку запиту (запит має складатися з 2–4 цифр, 
-        //випадкових при кожному запуску тесту)
-        await youtubeHome.fillCheckBox()
-        // у списку результатів пошуку обираємо другу позицію зверху
-        await youtubeHome.secondChoice() 
-        // запуск четвертого зверху відео у списку результатів пошуку
-        await youtubeResult.forthChoice()
-        // клік на аватар автора (відправника) відео
-        await videoPage.avtorSelect()
-        // клік на кнопку з текстом «ПІДПИСАТИСЯ»
-        await avtorPage.subClick()
-        // перевірка, що текст «УВІЙТИ» (точний збіг) відображається у контейнері, що з'явився
-        await avtorPage.buttonVisible()
+
+        await youtubeHeader.textTypingOnSearchField()
+        await videoResultList.selectSecondVideo()
+
+        const firstVideoUrl = page.url()
+
+        await recommendationList.selectVideoByPosition(4)
+
+        await expect(page).not.toHaveURL(firstVideoUrl)
+        //
+        await recommendationList.selectVideoByPosition(4)
+
+
+        await avtorDiv.avtorClicking()
+        await subscribeButton.subscribeButtonClick()
+        await expect(subscribeButton.loginButton).toHaveText('Увійти')
+
         
 
     })
 
-    // закрити вкладку браузера
-    test.afterEach(async ({ page }) => {
-        if (!page.isClosed()) {
-            await page.close()
-        }
-})
+
+    test.afterEach('Close browser', async ({ page }) => {
+        if (!page.isClosed()) 
+            {
+            await page.close() 
+            }
+    })
 })
