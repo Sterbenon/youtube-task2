@@ -35,8 +35,7 @@ export default defineConfig({
     viewport: null,
     launchOptions: {
         args: ['--start-maximized']
-  },
-    actionTimeout: 40000,
+    }
   
 },
 

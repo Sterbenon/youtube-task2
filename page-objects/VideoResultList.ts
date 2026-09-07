@@ -2,7 +2,7 @@ import { Page, Locator } from '@playwright/test'
 
 export class VideoResultList{
     readonly page: Page
-    readonly videoResultList: Locator
+    private readonly videoResultList: Locator
 
     constructor( page: Page ) {
         this.page = page

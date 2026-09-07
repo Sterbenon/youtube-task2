@@ -2,7 +2,7 @@ import { Page, Locator } from '@playwright/test'
 
 export class YoutubeHeader {
     readonly page: Page;
-    readonly searchField: Locator
+    private readonly searchField: Locator
 
     constructor( page: Page ) {
         this.page = page
@@ -10,17 +10,9 @@ export class YoutubeHeader {
 
     }
 
-    async textTypingOnSearchField() {
-        const length = Math.floor(Math.random() * 3) + 2;
-        let request = '';
-        for (let i = 0; i < length; i++) {
-            request += Math.floor(Math.random() * 10);
-        }
-        console.log(request)
-
-        await this.searchField.fill(request)
-        await this.searchField.press('Enter')
-
+    async search(query: string) {
+    await this.searchField.fill(query)
+    await this.searchField.press('Enter')
     }
 
 
