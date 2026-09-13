@@ -1,53 +1,23 @@
-import { test, expect } from "@playwright/test"
-import { YoutubeHome } from "../page-objects/YouTubeHomePage"
-import { YoutubeResult } from "../page-objects/SearchResultsPage"
-import { VideoPage } from "../page-objects/VideoPage"
-import { AvtorPage } from "../page-objects/AvtorPage"
+import { test, expect } from '../fixtures/baseTest'
+import { generateRandomDigits } from '../utils/randomData'
 
+test('Task 2: Youtube checking', async ({ youtube }) => {
 
-test.describe('Task 2: Youtube checking', () =>{
-    let youtubeHome: YoutubeHome
-    let youtubeResult: YoutubeResult
-    let videoPage: VideoPage
-    let avtorPage: AvtorPage
-    
-    test.beforeEach('', async ({ page }) => {
-        youtubeHome = new YoutubeHome(page)
+    await expect(youtube.page).toHaveTitle('YouTube')
 
+    const query = generateRandomDigits()
 
-        //Visit YOUTUBE (https://www.youtube.com/)
-        await youtubeHome.visit()
+    await youtube.youtubeHeader.search(query.toString())
+    await youtube.videoResultList.selectVideoByPosition(2)
+    await youtube.recommendationList.selectVideoByPosition(4)
+    await youtube.authorComponent.openAuthor()
+    await youtube.channelHeader.clickSubscribeButton()
 
-    })
+    const loginText = await youtube.loginModal.getLoginButtonText()
 
+    expect(loginText).toBe('Увійти')
 
-    test('багато тексту', async ({ page }) => {
-        youtubeResult = new YoutubeResult(page)
-        videoPage = new VideoPage(page)
-        avtorPage = new AvtorPage(page)
-
-        await youtubeHome.checkTitle();
-        //введення в рядок пошуку запиту (запит має складатися з 2–4 цифр, 
-        //випадкових при кожному запуску тесту)
-        await youtubeHome.fillCheckBox()
-        // у списку результатів пошуку обираємо другу позицію зверху
-        await youtubeHome.secondChoice() 
-        // запуск четвертого зверху відео у списку результатів пошуку
-        await youtubeResult.forthChoice()
-        // клік на аватар автора (відправника) відео
-        await videoPage.avtorSelect()
-        // клік на кнопку з текстом «ПІДПИСАТИСЯ»
-        await avtorPage.subClick()
-        // перевірка, що текст «УВІЙТИ» (точний збіг) відображається у контейнері, що з'явився
-        await avtorPage.buttonVisible()
-        
-
-    })
-
-    // закрити вкладку браузера
-    test.afterEach(async ({ page }) => {
-        if (!page.isClosed()) {
-            await page.close()
-        }
-})
+    if (!youtube.page.isClosed()) {
+        await youtube.page.close()
+    }
 })
