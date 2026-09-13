@@ -1,10 +1,12 @@
 import { Page, Locator } from '@playwright/test'
 
 export class LoginModal {
+    private readonly modal: Locator
     private readonly loginButton: Locator
 
     constructor(page: Page) {
-        this.loginButton = page.locator('a.ytSpecButtonShapeNextHost.ytSpecButtonShapeNextFilled.ytSpecButtonShapeNextMono.ytSpecButtonShapeNextSizeM.ytSpecButtonShapeNextAlignByText.ytSpecButtonShapeNextEnableBackdropFilterExperiment.ytSpecButtonShapeNextMainstageIconSize.ytSpecButtonShapeNextMainstagePadding')
+        this.modal = page.locator('ytd-modal-with-title-and-button-renderer')
+        this.loginButton = this.modal.locator('ytd-button-renderer#button')
     }
 
     async getLoginButtonText(): Promise<string> {

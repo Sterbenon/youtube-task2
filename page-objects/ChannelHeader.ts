@@ -1,16 +1,19 @@
-import { Page, Locator } from "@playwright/test"
+import { Page, Locator } from '@playwright/test'
 
-export class ChannelHeader{
+export class ChannelHeader {
     readonly page: Page
+    private readonly channelActions: Locator
     private readonly subscribeButton: Locator
 
-
-    constructor( page: Page ){
+    constructor(page: Page) {
         this.page = page
-        this.subscribeButton = page.locator('button.ytSpecButtonShapeNextHost.ytSpecButtonShapeNextFilled.ytSpecButtonShapeNextMono.ytSpecButtonShapeNextSizeM.ytSpecButtonShapeNextEnableBackdropFilterExperiment.ytSpecButtonShapeNextMainstageIconSize.ytSpecButtonShapeNextMainstagePadding')
+
+        this.channelActions = page.locator('yt-flexible-actions-view-model')
+        this.subscribeButton = this.channelActions.locator('button')
     }
 
-    async subscribe() {
-        await this.subscribeButton.click()
-    }
+    async clickSubscribeButton() {
+    await this.subscribeButton.click()
+}
+    
 }

@@ -1,17 +1,15 @@
 import { Page, Locator } from '@playwright/test'
 
-export class VideoResultList{
+export class VideoResultList {
     readonly page: Page
     private readonly videoResultList: Locator
 
-    constructor( page: Page ) {
+    constructor(page: Page) {
         this.page = page
-        this.videoResultList = page.locator('#video-title')
-
+        this.videoResultList = page.locator('a#video-title[href^="/watch"]')
     }
 
-    async selectSecondVideo() {
-        await this.videoResultList.nth(1).click()
-
+    async selectVideoByPosition(position: number) {
+        await this.videoResultList.nth(position - 1).click()
     }
 }

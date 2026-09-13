@@ -1,31 +1,23 @@
 import { test, expect } from '../fixtures/baseTest'
 import { generateRandomDigits } from '../utils/randomData'
 
-test.describe('Task 2: Youtube checking', () => {
+test('Task 2: Youtube checking', async ({ youtube }) => {
 
-    test('Checking Youtube title', async ({ youtubePage }) => {
-        await expect(youtubePage).toHaveTitle('YouTube')
+    await expect(youtube.page).toHaveTitle('YouTube')
 
-    })
+    const query = generateRandomDigits()
 
-    test('багато тексту', async ({ youtubePage, youtubeHeader, videoResultList, recommendationList, authorComponent, channelHeader, loginModal }) => {
-        const query = generateRandomDigits()
-        await youtubeHeader.search(query)
-        await videoResultList.selectSecondVideo()
-        await recommendationList.selectVideoByPosition(4)
-        await authorComponent.openAuthor()
-        await channelHeader.subscribe()
-        const loginText = await loginModal.getLoginButtonText()
-        expect(loginText).toBe('Увійти')
-        
+    await youtube.youtubeHeader.search(query.toString())
+    await youtube.videoResultList.selectVideoByPosition(2)
+    await youtube.recommendationList.selectVideoByPosition(4)
+    await youtube.authorComponent.openAuthor()
+    await youtube.channelHeader.clickSubscribeButton()
 
-    })
+    const loginText = await youtube.loginModal.getLoginButtonText()
 
+    expect(loginText).toBe('Увійти')
 
-    test.afterEach('Close browser', async ({ page }) => {
-        if (!page.isClosed()) 
-            {
-            await page.close() 
-            }
-    })
+    if (!youtube.page.isClosed()) {
+        await youtube.page.close()
+    }
 })
